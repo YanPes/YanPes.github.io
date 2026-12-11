@@ -19,9 +19,7 @@ Reaching for the mouse to click into a file tree, a git GUI or a browser tab wit
 
 My setup is simple: **keyboard only. No mouse for code, git, agents, the shell or anything else.**
 
-For years, that setup was Neovim, lazygit and tmux. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
-
-[TODO: Yannik — how long you have worked keyboard-only, and what got you started]
+I have been using Neovim and tmux for many years now, with lazygit joining them along the way. Together they have been the core of how I work every day. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
 
 ## The classic: tmux, Neovim and lazygit
 
