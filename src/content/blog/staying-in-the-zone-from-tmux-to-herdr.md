@@ -19,7 +19,7 @@ Reaching for the mouse to click into a file tree, a git GUI or a browser tab wit
 
 My setup is simple: **keyboard only. No mouse for code, git, agents, the shell or anything else.**
 
-I have been working in tmux for many years now, and since 2023, Neovim has been my editor, with lazygit joining them along the way. Together they have been the core of how I work every day. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
+Since 2023, I have been working with Neovim and tmux, with lazygit joining them along the way. Together they have been the core of how I work every day. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
 
 ## The classic: tmux, Neovim and lazygit
 
@@ -49,11 +49,11 @@ My setup is built around a handful of tools that keep me focused and in the zone
 - **Spectre** for search and replace across the project
 - **Harpoon** to jump between the few files I am actually working on
 - **Neo-tree** and **oil** to navigate and edit the file system
-- **lazygit** and **lazydocker** for git and containers, without leaving the editor
+- **lazygit** and **lazydocker** for git and containers, each a shortcut away without leaving the editor
 
 ### lazygit makes git fast
 
-lazygit fills the last gap. Staging single hunks, committing, rebasing, resolving conflicts: all in a fast terminal UI, all with the keyboard. It runs in a tmux pane or a popup and disappears again when you are done.
+lazygit fills the last gap. Staging single hunks, committing, rebasing, resolving conflicts: all in a fast terminal UI, all with the keyboard. I open it with a shortcut right from Neovim, and it disappears again when I am done.
 
 ### Why this combination works
 
@@ -75,7 +75,7 @@ tmux can run them. They are just processes in panes. But tmux does not know what
 
 So I end up cycling through panes to check on them. That is exactly the kind of context switch the setup was supposed to prevent.
 
-I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions. An agent had been waiting for my input, and I had no idea.
+I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions. An agent had been waiting for my input for a long time, and I had no idea. Realizing that annoyed me a lot.
 
 ## herdr: a multiplexer for the agentic age
 
