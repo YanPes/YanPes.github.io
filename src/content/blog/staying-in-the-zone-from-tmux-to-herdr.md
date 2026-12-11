@@ -19,7 +19,7 @@ Reaching for the mouse to click into a file tree, a git GUI or a browser tab wit
 
 My setup is simple: **keyboard only. No mouse for code, git, agents, the shell or anything else.**
 
-I have been using Neovim and tmux for many years now, with lazygit joining them along the way. Together they have been the core of how I work every day. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
+I have been working in tmux for many years now, and since 2023, Neovim has been my editor, with lazygit joining them along the way. Together they have been the core of how I work every day. With coding agents now a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
 
 ## The classic: tmux, Neovim and lazygit
 
@@ -35,11 +35,21 @@ The terminal stops being a single window and becomes a workspace.
 
 ### Neovim is where the code happens
 
+I switched to Neovim in 2023 because I was looking for a better developer experience, more coding speed and faster loading times. I tried the Vim extension for IntelliJ first. But IDEs like JetBrains or VS Code always felt a bit clunky and bloated to me. I wanted a tool that does what I need. Not more, not less.
+
+I never looked back.
+
 Inside that workspace, Neovim is the editor. Motions, text objects and macros turn editing into a language: you describe what you want to change instead of clicking and dragging until the selection looks right.
 
 Once it is in your muscle memory, you stop thinking about the editor. You think about the code.
 
-[TODO: Yannik — your Neovim setup or favourite plugins, if you want to mention them]
+My setup is built around a handful of tools that keep me focused and in the zone:
+
+- **Telescope** to find files and search the codebase
+- **Spectre** for search and replace across the project
+- **Harpoon** to jump between the few files I am actually working on
+- **Neo-tree** and **oil** to navigate and edit the file system
+- **lazygit** and **lazydocker** for git and containers, without leaving the editor
 
 ### lazygit makes git fast
 
@@ -65,7 +75,7 @@ tmux can run them. They are just processes in panes. But tmux does not know what
 
 So I end up cycling through panes to check on them. That is exactly the kind of context switch the setup was supposed to prevent.
 
-[TODO: Yannik — a concrete moment where this hurt, if you have one]
+I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions. An agent had been waiting for my input, and I had no idea.
 
 ## herdr: a multiplexer for the agentic age
 
@@ -81,7 +91,7 @@ The keyboard workflow does not change. Neovim and lazygit run in herdr panes exa
 
 This is the real difference. herdr marks every pane as **working**, **blocked** or **idle**. When an agent stops and needs an answer, herdr tells you.
 
-I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me.
+I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me. **Full transparency about what every session is doing and which agent is waiting for instructions.** For me, that is an incredible game changer.
 
 It works with the agents you already use, such as Claude Code, Codex, Cursor and OpenCode. herdr does not wrap or replace them. It owns their terminals.
 
@@ -89,11 +99,13 @@ It works with the agents you already use, such as Claude Code, Codex, Cursor and
 
 herdr is agent-native. Agents can drive it through its CLI and socket API: spawn panes, prompt each other and wait until another agent is actually blocked. The multiplexer stops being only my tool and becomes shared infrastructure for me and the agents.
 
-### More machines, one window
+### Plugins, remote access, and knowing when to stop
 
-herdr can combine local work and saved SSH machines in one window, with one list of all agents. After a restart, it restores the saved layout and can resume supported agent sessions.
+herdr can be extended with plugins, and I use a few for quality-of-life improvements. After a restart, it restores the saved layout and can resume supported agent sessions.
 
-[TODO: Yannik — do you use the remote or plugin features? Worth one or two sentences if yes]
+It can also combine local work and saved SSH machines in one window, with one list of all agents. I have remote connect installed, but I deliberately do not use it much. Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday. Checking on my agents over SSH in the evening would go against that intentional decision.
+
+> Staying in the zone during the day only works if you also leave it at the end of the day.
 
 ## Why I call it the spiritual successor
 
