@@ -35,7 +35,7 @@ None of these tools is special on its own. Together, they share one idea: **ever
 
 ## Then the agents arrived
 
-Agentic coding changed the trajectory of software development. The work moved from pure creation to **revision, guidance and system thinking**. I spend less time typing code and more time reviewing what agents produce, steering them in the right direction and keeping the bigger picture in mind.
+Agentic coding changed the trajectory of software development. The work moved from pure creation to **revision, guidance and orchestration**. I spend less time typing code and more time reviewing what agents produce, steering them in the right direction and coordinating several of them at once.
 
 > A new way of working needs a setup that evolves alongside it.
 
