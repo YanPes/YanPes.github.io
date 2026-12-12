@@ -44,7 +44,7 @@ export const heroContent = {
   jobTitle: 'Platform Architect.',
   role: 'I design platforms that let autonomous teams move fast without architectural chaos.',
   scope: 'Global commerce, client-facing products and internal systems, across tech stacks and infrastructure layers.',
-  focus: 'Platform Architecture · Architecture Governance · Platform Engineering · Agentic Engineering · Harness Engineering · AI Sovereignty · Developer Experience',
+  focus: 'Platform Architecture · Architecture Governance · Platform Engineering · Agentic Engineering · Harness Engineering · AI Sovereignty',
   ctaLabel: 'Read my articles',
   ctaHref: '/articles',
   contactLinks,
