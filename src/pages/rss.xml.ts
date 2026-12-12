@@ -17,6 +17,11 @@ export async function GET(context: APIContext) {
       categories: post.data.tags,
       link: postHref(post),
     })),
-    customData: '<language>en</language>',
+    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    customData: [
+      '<language>en</language>',
+      `<atom:link href="${new URL('/rss.xml', context.site)}" rel="self" type="application/rss+xml"/>`,
+      posts[0] ? `<lastBuildDate>${posts[0].data.date.toUTCString()}</lastBuildDate>` : '',
+    ].join(''),
   });
 }
