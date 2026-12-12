@@ -23,7 +23,7 @@ export interface ContactLink {
 export const siteAuthor = 'Yannik Peschke';
 export const siteTitle = 'Yannik Peschke — Platform Architect';
 export const siteDescription =
-  'Platform Architect for large-scale digital platforms: global commerce, client-facing and internal systems across tech stacks and infrastructure. Writing on architecture governance, platform engineering, developer experience and agentic engineering.';
+  'Platform Architect for large-scale digital platforms: global commerce, client-facing and internal systems across tech stacks and infrastructure. Writing on architecture governance, platform engineering, developer experience, agentic engineering and AI sovereignty.';
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
@@ -44,7 +44,7 @@ export const heroContent = {
   jobTitle: 'Platform Architect.',
   role: 'I design platforms that let autonomous teams move fast without architectural chaos.',
   scope: 'Global commerce, client-facing products and internal systems, across tech stacks and infrastructure layers.',
-  focus: 'Platform Architecture · Architecture Governance · Platform Engineering · Agentic Engineering · Harness Engineering · Developer Experience',
+  focus: 'Platform Architecture · Architecture Governance · Platform Engineering · Agentic Engineering · Harness Engineering · AI Sovereignty · Developer Experience',
   ctaLabel: 'Read my articles',
   ctaHref: '/articles',
   contactLinks,
