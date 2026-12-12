@@ -23,51 +23,23 @@ Since 2023, I have been working with Neovim and tmux, with lazygit joining them 
 
 ## The classic: tmux, Neovim and lazygit
 
-### tmux holds everything together
+tmux is the foundation. One terminal, many sessions and panes, all reachable with a few keystrokes. Sessions separate projects, panes keep the editor and a shell side by side, and the work keeps running when I close the terminal. The terminal stops being a single window and becomes a workspace.
 
-tmux is the foundation. One terminal, many sessions, windows and panes, all reachable with a prefix key and a few keystrokes.
+Inside that workspace, Neovim is the editor. I switched to it in 2023 because I was looking for a better developer experience, more coding speed and faster loading times. I tried the Vim extension for IntelliJ first, but IDEs like JetBrains or VS Code always felt a bit clunky and bloated to me. I wanted a tool that does what I need. Not more, not less. I never looked back.
 
-- **Sessions** separate projects. Switching from one codebase to another is a key press, not a search through open windows.
-- **Panes** keep the editor, a shell and a test runner side by side.
-- **Detach and reattach** means the work keeps running. Close the terminal, come back later, and everything is where you left it, even over SSH.
+A handful of plugins keep me focused: **Telescope** to find files, **Spectre** for project-wide search and replace, **Harpoon** to jump between the few files I am actually working on, and **Neo-tree** and **oil** for the file system.
 
-The terminal stops being a single window and becomes a workspace.
-
-### Neovim is where the code happens
-
-I switched to Neovim in 2023 because I was looking for a better developer experience, more coding speed and faster loading times. I tried the Vim extension for IntelliJ first. But IDEs like JetBrains or VS Code always felt a bit clunky and bloated to me. I wanted a tool that does what I need. Not more, not less.
-
-I never looked back.
-
-Inside that workspace, Neovim is the editor. Motions, text objects and macros turn editing into a language: you describe what you want to change instead of clicking and dragging until the selection looks right.
-
-Once it is in your muscle memory, you stop thinking about the editor. You think about the code.
-
-My setup is built around a handful of tools that keep me focused and in the zone:
-
-- **Telescope** to find files and search the codebase
-- **Spectre** for search and replace across the project
-- **Harpoon** to jump between the few files I am actually working on
-- **Neo-tree** and **oil** to navigate and edit the file system
-- **lazygit** and **lazydocker** for git and containers, each a shortcut away without leaving the editor
-
-### lazygit makes git fast
-
-lazygit fills the last gap. Staging single hunks, committing, rebasing, resolving conflicts: all in a fast terminal UI, all with the keyboard. I open it with a shortcut right from Neovim, and it disappears again when I am done.
-
-### Why this combination works
+**lazygit** and **lazydocker** are a shortcut away inside Neovim. Nowadays, agents do most of the git workflow. But it is still important to have a tool at hand that lets me work with git efficiently when I need to.
 
 None of these tools is special on its own. Together, they share one idea: **everything is a keystroke away, and nothing asks you to leave the keyboard.**
 
-Editor, git, shell and running processes live in the same place and follow the same habits. That is what keeps you in the zone.
-
 ## Then the agents arrived
 
-Agentic coding changed what a terminal session looks like.
+Agentic coding changed the trajectory of software development. The work moved from pure creation to **revision, guidance and system thinking**. I spend less time typing code and more time reviewing what agents produce, steering them in the right direction and keeping the bigger picture in mind.
 
-Today, I am not only editing code. I run coding agents such as Claude Code or Codex next to my editor, often several at once, each working on a different task.
+> A new way of working needs a setup that evolves alongside it.
 
-tmux can run them. They are just processes in panes. But tmux does not know what an agent is. It cannot tell me:
+On the terminal side, this means running several coding agents at once, each in its own pane, each working on a different task. tmux can run them. They are just processes in panes. But tmux does not know what an agent is. It cannot tell me:
 
 - Which agent is still working
 - Which one is blocked and waiting for my answer
@@ -75,7 +47,11 @@ tmux can run them. They are just processes in panes. But tmux does not know what
 
 So I end up cycling through panes to check on them. That is exactly the kind of context switch the setup was supposed to prevent.
 
-I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions. An agent had been waiting for my input for a long time, and I had no idea. Realizing that annoyed me a lot.
+I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions.
+
+> **An agent had been waiting for my input for a long time, and I had no idea.**
+
+Realizing that annoyed me a lot. And it made one thing clear: my tooling had not kept up with the way I work.
 
 ## herdr: a multiplexer for the agentic age
 
@@ -85,17 +61,19 @@ herdr calls itself "the runtime your coding agents live on." It is a terminal mu
 
 ### It feels like home
 
-If you know tmux, herdr feels familiar. It uses tmux-style prefix keys, panes and splits. `ctrl+b q` detaches, `herdr` reattaches. Like tmux, a background server keeps your terminals running when you close the client or lose the SSH connection.
+If you know tmux, herdr feels familiar right away. Panes, splits and keyboard navigation work the way you expect.
 
-The keyboard workflow does not change. Neovim and lazygit run in herdr panes exactly as they did in tmux. herdr also supports the mouse, but nothing forces you to use it.
+Like tmux, it keeps a server running in the background, so your terminals keep running when you close the client. For me, this is a game changer for any workflow: coming back to work resumes the whole workspace in the blink of an eye. It is one of the biggest features of multiplexers, and it is just amazing.
+
+The keyboard workflow does not change either. Neovim and lazygit run in herdr panes exactly as they did in tmux.
 
 ### It knows what your agents are doing
 
 This is the real difference. herdr marks every pane as **working**, **blocked** or **idle**. When an agent stops and needs an answer, herdr tells you.
 
-I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me. **Full transparency about what every session is doing and which agent is waiting for instructions.** For me, that is an incredible game changer.
+I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me. **Full transparency about what every session is doing and which agent is waiting for instructions.** It is the orchestration cockpit that was missing from my workflow, and an incredible game changer.
 
-It works with the agents you already use, such as Claude Code, Codex, Cursor and OpenCode. herdr does not wrap or replace them. It owns their terminals.
+It works with almost any agent harness: Pi, OpenCode, Hermes, Codex, Claude Code, Cursor, GitHub Copilot and many more. herdr does not wrap or replace them. It owns their terminals.
 
 ### Agents can use it too
 
@@ -103,9 +81,11 @@ herdr is agent-native. Agents can drive it through its CLI and socket API: spawn
 
 ### Plugins, remote access, and knowing when to stop
 
-herdr can be extended with plugins, and I use a few for quality-of-life improvements. After a restart, it restores the saved layout and can resume supported agent sessions.
+herdr can be extended with plugins, and I use a few for quality-of-life improvements.
 
-It can also combine local work and saved SSH machines in one window, with one list of all agents. I have remote connect installed, but I deliberately do not use it much. Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday. Checking on my agents over SSH in the evening would go against that intentional decision.
+It can also combine local work and saved SSH machines in one window, with one list of all agents. I have remote connect installed, but I deliberately do not use it much.
+
+**Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday.** Checking on my agents over SSH in the evening would go against that intentional decision.
 
 > Staying in the zone during the day only works if you also leave it at the end of the day.
 
@@ -115,7 +95,7 @@ tmux solved the problem of its time: keeping many terminal processes organized, 
 
 The problem has changed. The processes in my panes are no longer only shells and dev servers. They are agents doing real work, and they need my attention at unpredictable moments.
 
-herdr keeps everything that made tmux great: prefix keys, panes, detach and reattach, a fast terminal-native tool. It then adds what the agentic workflow needs: awareness of agent state.
+herdr keeps everything that made tmux great: panes, persistent sessions and a fast, keyboard-driven, terminal-native tool. It then adds what the agentic workflow needs: awareness of agent state.
 
 > The goal stays the same as it always was: stay in the zone, keep your hands on the keyboard, and let the tools tell you when something needs you.
 
@@ -125,7 +105,7 @@ More and more of the actual work is offloaded to AI and agents. It is tempting t
 
 I think the opposite is true.
 
-My day no longer looks like one editor and one task. It looks like several sessions at once: multiple agents in multiple repositories, each on its own git worktree, each needing a review, an answer or a nudge in the right direction at some point.
+My day no longer looks like one editor and one task. It looks like several sessions at once: multiple agents in multiple repositories, each on its own git worktree, each needing a review, an answer or a nudge in the right direction at some point. That is the toll you pay for becoming the 10x developer you always strived to be.
 
 **That juggling consumes a lot of cognitive capacity.** Keeping track of which agent works on what, in which repository, on which branch, is real mental work. Every bit of friction in the tooling comes on top of it.
 
@@ -133,8 +113,6 @@ My day no longer looks like one editor and one task. It looks like several sessi
 
 In my experience, a blazingly fast terminal setup without any mouse contact keeps me focused for longer sessions. I stay in the flow while switching between agents, worktrees and reviews. Over a day, that adds up to better performance and more outcome than I could generate otherwise.
 
-Efficiency, focus and flow still matter, maybe more than ever. The work has changed. The need to stay in the zone has not.
-
-Neovim for code, lazygit for git, and herdr to hold it all together and keep an eye on the agents.
+**Efficiency, focus and flow still matter, maybe more than ever. The work has changed. The need to stay in the zone has not.**
 
 Happy coding 😎
