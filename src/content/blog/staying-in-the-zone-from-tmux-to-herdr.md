@@ -1,5 +1,5 @@
 ---
-title: "Staying in the Zone: From tmux to herdr"
+title: "Staying in the Zone with Coding Agents: From tmux to herdr"
 description: "Why a keyboard-only terminal setup with Neovim, lazygit and a multiplexer is still the best way to stay focused, and why herdr feels like tmux's spiritual successor in the age of agentic engineering"
 date: 2026-12-11
 readTime: 6 min
@@ -8,7 +8,8 @@ tags:
   - Agentic Engineering
   - Tooling
   - Terminal
-draft: true
+  - Workflow
+draft: false
 ---
 
 ## Introduction
@@ -33,7 +34,7 @@ lazygit and lazydocker are a shortcut away inside Neovim. Nowadays, agents do mo
 
 What these tools have in common:
 
-> **Everything is a keystroke away**, and nothing asks you to leave the keyboard.
+> **Everything is a keystroke away**, so I never have to leave the keyboard with my hands.
 
 ## tmux doesn't know what an agent is
 
@@ -45,7 +46,7 @@ My setup had to change with that. On the terminal side, it means running several
 
 I learned this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions.
 
-> An agent had been waiting for my input for a long time, and **I had no idea**.
+> An agent had been waiting for my input for about 15 minutes, and **I had no idea**.
 
 Realizing that annoyed me a lot, because it meant my tooling had not kept up with the way I work.
 
@@ -90,7 +91,7 @@ It can also combine local work and saved SSH machines in one window, with one li
 
 Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday. Checking on my agents over SSH in the evening would go against that decision.
 
-> Staying in the zone during the day only works if I also **leave it at the end of the day**.
+> Staying in the zone during the day only works if I also **leave it at the end of the day** to recharge and unwind.
 
 ## Same workflow, plus awareness of agent state
 
