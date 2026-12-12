@@ -84,7 +84,7 @@ Every session has the same four panes in a grid:
 - **A dev server**
 - **A second agent** for work outside the current worktree, or for discussing an idea
 
-I run this layout for multiple repositories at the same time. When an agent is done, I get a notification and jump to its session. Then I provide context, delegate the next task, or check the output and the code in a Neovim split.
+I run this layout for multiple repositories at the same time. On a regular workday, that is around six projects in parallel and about 24 panes. Without a status for every pane, I could not keep track of that. When an agent is done, I get a notification and jump to its session. Then I provide context, delegate the next task, or check the output and the code in a Neovim split.
 
 One workflow for every work stream and project, and one shortcut to switch between them.
 
