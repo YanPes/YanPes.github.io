@@ -2,7 +2,7 @@
 title: "Staying in the Zone: From tmux to herdr"
 description: "Why a keyboard-only terminal setup with Neovim, lazygit and a multiplexer is still the best way to stay focused, and why herdr feels like tmux's spiritual successor in the age of agentic engineering"
 date: 2026-12-11
-readTime: 7 min
+readTime: 6 min
 tags:
   - Developer Experience
   - Agentic Engineering
@@ -41,13 +41,7 @@ I am not interested in how many agents I can run or how many tokens I burn. I am
 
 > A new way of working needs a setup that evolves alongside it.
 
-On the terminal side, this means running several coding agents at once, each in its own pane, each working on a different task. tmux can run them. They are just processes in panes. But tmux does not know what an agent is. It cannot tell me:
-
-- Which agent is still working
-- Which one is blocked and waiting for my answer
-- Which one finished ten minutes ago while I was looking at something else
-
-So I end up cycling through panes to check on them. That is exactly the kind of context switch the setup was supposed to prevent.
+On the terminal side, this means running several coding agents at once, each in its own pane. tmux can run them, but it does not know what an agent is. It cannot tell me which one is working, which one is blocked and which one finished ten minutes ago. So I end up cycling through panes to check on them: exactly the kind of context switch the setup was supposed to prevent.
 
 I felt this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions.
 
@@ -100,8 +94,6 @@ It can also combine local work and saved SSH machines in one window, with one li
 
 tmux solved the problem of its time: keeping many terminal processes organized, persistent and reachable from the keyboard.
 
-The problem has changed. The processes in my panes are no longer only shells and dev servers. They are agents doing real work, and they need my attention at unpredictable moments.
-
 Could I have built something similar in tmux? I am sure I could. But herdr keeps the same workflow and similar key bindings, and adds what the agentic workflow needs: awareness of agent state. That made the switch a no-brainer. I would only invest in a custom tmux setup if herdr felt off from a UX perspective. It does not.
 
 ## Final thought
@@ -110,7 +102,7 @@ More and more of the actual work is offloaded to AI and agents. It is tempting t
 
 I think the opposite is true.
 
-My day no longer looks like one editor and one task. It looks like several sessions at once: multiple agents in multiple repositories, each on its own git worktree, each needing a review, an answer or a nudge in the right direction at some point. That is the price of the multiplied output everyone is chasing.
+My day no longer looks like one editor and one task. It looks like six projects and 24 panes, each agent needing a review, an answer or a nudge in the right direction at some point. That is the price of the multiplied output everyone is chasing.
 
 **That juggling consumes a lot of cognitive capacity.** Keeping track of which agent works on what, in which repository, on which branch, is real mental work. Every bit of friction in the tooling comes on top of it.
 
