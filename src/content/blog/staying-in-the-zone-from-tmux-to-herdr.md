@@ -2,7 +2,7 @@
 title: "Staying in the Zone: From tmux to herdr"
 description: "Why a keyboard-only terminal setup with Neovim, lazygit and a multiplexer is still the best way to stay focused, and why herdr feels like tmux's spiritual successor in the age of agentic engineering"
 date: 2026-12-11
-readTime: 6 min
+readTime: 7 min
 tags:
   - Developer Experience
   - Agentic Engineering
