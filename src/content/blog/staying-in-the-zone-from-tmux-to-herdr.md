@@ -14,11 +14,11 @@ draft: false
 
 ## Introduction
 
-Every time my hand leaves the keyboard, I lose a little bit of focus.
+Every time I reach for the mouse, I lose a little bit of focus.
 
-Reaching for the mouse to click into a file tree, a git GUI or a browser tab with an agent chat does not sound like much, but it adds up. Each switch is a small interruption, and enough of them break the flow.
+A single click does not sound like much, but every switch between keyboard and mouse is a small interruption like a notification. Enough of them, and the flow is gone.
 
-My setup is simple: **keyboard only. No mouse for code, git, agents, the shell or anything else.**
+My setup is simple: **keyboard only. No mouse for code, text, version control, agents, the browser, the shell or anything else where possible.**
 
 Since 2023, I have been working with Neovim and tmux, with lazygit joining them along the way. Together they have been the core of how I work every day. Now that coding agents are a big part of my daily work, the multiplexer in the middle has changed. I think herdr is the spiritual successor of tmux, and this article explains why.
 
@@ -26,15 +26,17 @@ Since 2023, I have been working with Neovim and tmux, with lazygit joining them 
 
 tmux is the foundation. One terminal, many sessions and panes, all reachable with a few keystrokes. Sessions separate projects, panes keep the editor and a shell side by side, and the work keeps running when I close the terminal.
 
-Inside that workspace, Neovim is the editor. I switched to it in 2023 because I was looking for a better developer experience, more coding speed and faster loading times. I tried the Vim extension for IntelliJ first, but IDEs like JetBrains or VS Code always felt a bit clunky and bloated to me. I wanted a tool that does what I need and nothing more. I never looked back.
+Inside that workspace, Neovim is the editor. I switched to it in 2023 because I was looking for a better developer experience: better ergonomics for writing code and faster loading times. I tried the Vim extension for IntelliJ first, but IDEs like JetBrains or VS Code always felt a bit clunky and bloated to me. I wanted a tool that does what I need and nothing more.
 
-A handful of plugins keep me focused: Telescope to find files, Spectre for project-wide search and replace, Harpoon to jump between the few files I am actually working on, and Neo-tree and oil for the file system.
+There was a second reason: I wanted to understand what an editor is built on. Language servers, syntax trees, parsers: the parts that make a code editor feel like black magic. So I wrote my own Neovim config instead of using a preconfigured distribution. Along the way, I learned a lot about how an editor actually works. I never looked back.
+
+A handful of plugins keep me focused: Telescope to find files, Spectre for project-wide search and replace, Harpoon to jump between the few files I am actually working on, and the snacks.nvim explorer and oil for the file system.
 
 lazygit and lazydocker are a shortcut away inside Neovim. Nowadays, agents do most of the git workflow, but I still want a tool at hand that lets me work with git efficiently when I need to.
 
 What these tools have in common:
 
-> **Everything is a keystroke away**, so I never have to leave the keyboard with my hands.
+> **Everything is a keystroke away**, so my hands never have to leave the keyboard.
 
 ## tmux doesn't know what an agent is
 
@@ -42,7 +44,7 @@ Agentic coding changed the trajectory of software development. The work moved fr
 
 I am not interested in how many agents I can run or how many tokens I burn. I am accountable for what gets merged, so I read it, I understand it, and I decide.
 
-My setup had to change with that. On the terminal side, it means running several coding agents at once, each in its own pane. tmux can run them, but it does not know what an agent is. It cannot tell me which one is working, which one is blocked and which one finished ten minutes ago. So I end up cycling through panes to check on them: exactly the kind of context switch the setup was supposed to prevent.
+My setup had to change with that. On the terminal side, it means running several coding agents at once, each in its own pane. tmux can run them, but it does not know what an agent is. It cannot tell me which one is working, which one is blocked and which one finished some time ago. So I end up cycling through panes to check on them: exactly the kind of context switch the setup was supposed to prevent.
 
 I learned this the hard way. When I went all in on agentic engineering and started working in multiple repositories and git worktrees at the same time, the cognitive overload got so bad that I simply forgot about some sessions.
 
@@ -75,13 +77,13 @@ It works with almost any agent harness. herdr does not wrap or replace them; it 
 Every session has the same four panes in a grid:
 
 - The main agent, working in the current git worktree
-- Neovim, to read and review the code
+- Neovim, to read and review the code or make manual edits
 - A dev server
 - A second agent for work outside the current worktree, or for discussing an idea
 
 I run this layout for multiple repositories at the same time. On a regular workday, that is around six projects in parallel and about 24 panes. Without a status for every pane, I could not keep track of that. When an agent is done, I get a notification and jump to its session. Then I provide context, delegate the next task, or check the output and the code in a Neovim split.
 
-One workflow for every work stream and project, and one shortcut to switch between them.
+This is what I enjoy most about my setup: one workflow for every work stream and project, and one shortcut to switch between them.
 
 ### Plugins, remote access, and knowing when to stop
 
@@ -93,7 +95,7 @@ Intense multi-session workflows are taxing on the brain, and I try hard to get r
 
 > Staying in the zone during the day only works if I also **leave it at the end of the day** to recharge and unwind.
 
-## Same workflow, plus awareness of agent state
+## herdr is tmux's spiritual successor
 
 tmux solved the problem of its time: keeping many terminal processes organized, persistent and reachable from the keyboard.
 
