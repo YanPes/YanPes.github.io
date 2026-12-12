@@ -79,6 +79,8 @@ I felt this the hard way. When I went all in on agentic engineering and started 
 
 ## herdr: a multiplexer for the agentic age
 
+I have been following herdr since its first release in March 2026. In September 2026, I finally adapted my whole work environment around it.
+
 herdr calls itself "the runtime your coding agents live on." It is a terminal multiplexer, written in Rust as a single binary, that runs in the terminal you already use. And it understands agents.
 
 ### It feels like home
