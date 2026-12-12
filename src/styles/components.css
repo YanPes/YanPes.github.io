@@ -117,11 +117,20 @@
 }
 
 .hero-title {
-  margin-bottom: var(--space-m);
+  margin-bottom: var(--space-s);
   font-size: var(--step-4);
   font-weight: 600;
   line-height: var(--leading-tight);
   letter-spacing: -0.025em;
+}
+
+.hero-scope {
+  max-width: 46rem;
+  margin-bottom: var(--space-m);
+  color: var(--color-text);
+  font-size: var(--step-1);
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
 .hero-focus {
@@ -130,6 +139,12 @@
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.8;
+  text-wrap: balance;
+}
+
+/* Lines break between topics, never inside one ("AI / Enablement"). */
+.hero-focus-item {
+  white-space: nowrap;
 }
 
 .hero-actions {

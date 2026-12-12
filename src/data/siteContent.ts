@@ -21,9 +21,9 @@ export interface ContactLink {
 }
 
 export const siteAuthor = 'Yannik Peschke';
-export const siteTitle = 'Yannik Peschke — Frontend Platform Architect';
+export const siteTitle = 'Yannik Peschke — Platform Architect';
 export const siteDescription =
-  'Frontend Platform Architect focused on platform strategy, federated architectures, Module Federation, Rspack, AI adoption, and engineering platforms at scale.';
+  'Platform Architect for large-scale digital platforms: global commerce, client-facing and internal systems across tech stacks and infrastructure. Writing on architecture governance, platform engineering, developer experience and AI enablement.';
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
@@ -40,9 +40,11 @@ export const contactLinks: ContactLink[] = [
 export const heroContent = {
   status: 'Available for consulting',
   greeting: 'Hi, I am',
-  name: 'Yannik.',
-  role: 'I build engineering platforms that enable autonomous teams to move fast without architectural chaos.',
-  focus: 'Platform Engineering · AI Enablement · Engineering Governance · Developer Experience',
+  name: 'Yannik,',
+  jobTitle: 'Platform Architect.',
+  role: 'I design platforms that let autonomous teams move fast without architectural chaos.',
+  scope: 'Global commerce, client-facing products and internal systems, across tech stacks and infrastructure layers.',
+  focus: 'Platform Architecture · Architecture Governance · Platform Engineering · Developer Experience · AI Enablement',
   ctaLabel: 'Read my articles',
   ctaHref: '/articles',
   contactLinks,

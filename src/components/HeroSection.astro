@@ -6,24 +6,33 @@ interface Props {
   status: string;
   greeting: string;
   name: string;
+  jobTitle: string;
   role: string;
+  scope: string;
   focus: string;
   ctaLabel: string;
   ctaHref: string;
   contactLinks: ContactLink[];
 }
 
-const { status, greeting, name, role, focus, ctaLabel, ctaHref, contactLinks } = Astro.props;
+const { status, greeting, name, jobTitle, role, scope, focus, ctaLabel, ctaHref, contactLinks } = Astro.props;
 ---
 
 <section id="home" class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-container">
     <p class="hero-status">{status}</p>
 
-    <p class="hero-greeting">{greeting} <span class="accent">{name}</span></p>
+    <p class="hero-greeting">{greeting} <span class="accent">{name}</span> {jobTitle}</p>
     <h1 id="hero-title" class="hero-title">{role}</h1>
+    <p class="hero-scope">{scope}</p>
 
-    <p class="hero-focus"><span aria-hidden="true">//&nbsp;</span>{focus}</p>
+    <p class="hero-focus">
+      <span aria-hidden="true">//&nbsp;</span>{
+        focus.split(' · ').map((item, index, items) => (
+          <><span class="hero-focus-item">{item}{index < items.length - 1 && ' ·'}</span>{' '}</>
+        ))
+      }
+    </p>
 
     <div class="hero-actions">
       <a href={ctaHref} class="hero-cta arrow-after">{ctaLabel}</a>
