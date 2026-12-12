@@ -17,7 +17,7 @@ const [tag] = article.tags;
     <p class="article-meta">
       <time datetime={article.date.toISOString()}>{formatDate(article.date)}</time>
       <span>{article.readTime}</span>
-      {tag && <span class="tag-list"><span class="visually-hidden">Topic: </span>{tag}</span>}
+      {tag && <span class="tag"><span class="visually-hidden">Topic: </span>{tag}</span>}
     </p>
     <h3 class="article-title">
       <a class="article-card-link" href={article.href}>{article.title}</a>

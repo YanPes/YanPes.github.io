@@ -2,6 +2,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteNav from '../../components/SiteNav.astro';
+import TagList from '../../components/TagList.astro';
 import { navLinks, siteAuthor } from '../../data/siteContent';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/posts';
@@ -45,13 +46,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
         </p>
         <h1>{post.data.title}</h1>
         <p class="article-description">{post.data.description}</p>
-        {
-          post.data.tags.length > 0 && (
-            <ul class="tag-list article-tags" aria-label="Topics">
-              {post.data.tags.map((tag) => <li>{tag}</li>)}
-            </ul>
-          )
-        }
+        <TagList tags={post.data.tags} class="article-tags" />
       </header>
 
       <div class="article-layout">
@@ -164,7 +159,9 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     text-wrap: pretty;
   }
 
-  .article-tags {
+  /* :global because TagList renders the element, outside this page's style scope. */
+  .article-header > :global(.article-tags) {
+    max-width: none;
     margin-top: var(--space-m);
   }
 
