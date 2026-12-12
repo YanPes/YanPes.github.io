@@ -37,6 +37,8 @@ None of these tools is special on its own. Together, they share one idea: **ever
 
 Agentic coding changed the trajectory of software development. The work moved from pure creation to **revision, guidance and orchestration**. I spend less time typing code and more time reviewing what agents produce, steering them in the right direction and coordinating several of them at once.
 
+I am not interested in how many agents I can run or how many tokens I burn. I am accountable for what gets merged, so I read it, I understand it, and I decide.
+
 > A new way of working needs a setup that evolves alongside it.
 
 On the terminal side, this means running several coding agents at once, each in its own pane, each working on a different task. tmux can run them. They are just processes in panes. But tmux does not know what an agent is. It cannot tell me:
@@ -57,27 +59,34 @@ Realizing that annoyed me a lot. And it made one thing clear: my tooling had not
 
 I have been following herdr since its first release in March 2026. In September 2026, I finally adapted my whole work environment around it.
 
-herdr calls itself "the runtime your coding agents live on." It is a terminal multiplexer, written in Rust as a single binary, that runs in the terminal you already use. And it understands agents.
+herdr is a terminal multiplexer that runs in the terminal you already use. The difference to tmux: it understands agents.
 
 ### It feels like home
 
-If you know tmux, herdr feels familiar right away. Panes, splits and keyboard navigation work the way you expect.
+If you know tmux, herdr feels familiar right away. Panes, splits and keyboard navigation work the way you expect, and Neovim and lazygit run in herdr panes exactly as they did in tmux.
 
-Like tmux, it keeps a server running in the background, so your terminals keep running when you close the client. For me, this is a game changer for any workflow: coming back to work resumes the whole workspace in the blink of an eye. It is one of the biggest features of multiplexers, and it is just amazing.
-
-The keyboard workflow does not change either. Neovim and lazygit run in herdr panes exactly as they did in tmux.
+Like tmux, it keeps a server running in the background, so your terminals keep running when you close the client. For me, this is one of the most valuable features of any multiplexer: coming back to work resumes the whole workspace in an instant.
 
 ### It knows what your agents are doing
 
-This is the real difference. herdr marks every pane as **working**, **blocked** or **idle**. When an agent stops and needs an answer, herdr tells you.
+herdr marks every pane as **working**, **blocked** or **idle**. When an agent stops and needs an answer, herdr tells you.
 
-I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me. **Full transparency about what every session is doing and which agent is waiting for instructions.** It is the orchestration cockpit that was missing from my workflow, and an incredible game changer.
+I do not need to cycle through panes anymore. I keep working in my editor, and herdr shows me which agent needs me. **Full transparency about what every session is doing and which agent is waiting for instructions.** It is the orchestration cockpit that was missing from my workflow.
 
-It works with almost any agent harness: Pi, OpenCode, Hermes, Codex, Claude Code, Cursor, GitHub Copilot and many more. herdr does not wrap or replace them. It owns their terminals.
+It works with almost any agent harness. herdr does not wrap or replace them. It owns their terminals.
 
-### Agents can use it too
+### How I work with it
 
-herdr is agent-native. Agents can drive it through its CLI and socket API: spawn panes, prompt each other and wait until another agent is actually blocked. The multiplexer stops being only my tool and becomes shared infrastructure for me and the agents.
+Every session has the same four panes in a grid:
+
+- **The main agent**, working in the current git worktree
+- **Neovim**, to read and review the code
+- **A dev server**
+- **A second agent** for work outside the current worktree, or for discussing an idea
+
+I run this layout for multiple repositories at the same time. When an agent is done, I get a notification and jump to its session. Then I provide context, delegate the next task, or check the output and the code in a Neovim split.
+
+One workflow for every work stream and project, and one shortcut to switch between them.
 
 ### Plugins, remote access, and knowing when to stop
 
@@ -85,9 +94,7 @@ herdr can be extended with plugins, and I use a few for quality-of-life improvem
 
 It can also combine local work and saved SSH machines in one window, with one list of all agents. I have remote connect installed, but I deliberately do not use it much.
 
-**Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday.** Checking on my agents over SSH in the evening would go against that intentional decision.
-
-> Staying in the zone during the day only works if you also leave it at the end of the day.
+**Intense multi-session workflows are taxing on the brain, and I try hard to get real rest after my workday.** Checking on my agents over SSH in the evening would go against that intentional decision. Staying in the zone during the day only works if you also leave it at the end of the day.
 
 ## Why I call it the spiritual successor
 
@@ -95,9 +102,7 @@ tmux solved the problem of its time: keeping many terminal processes organized, 
 
 The problem has changed. The processes in my panes are no longer only shells and dev servers. They are agents doing real work, and they need my attention at unpredictable moments.
 
-herdr keeps everything that made tmux great: panes, persistent sessions and a fast, keyboard-driven, terminal-native tool. It then adds what the agentic workflow needs: awareness of agent state.
-
-> The goal stays the same as it always was: stay in the zone, keep your hands on the keyboard, and let the tools tell you when something needs you.
+Could I have built something similar in tmux? I am sure I could. But herdr keeps the same workflow and similar key bindings, and adds what the agentic workflow needs: awareness of agent state. That made the switch a no-brainer. I would only invest in a custom tmux setup if herdr felt off from a UX perspective. It does not.
 
 ## Final thought
 
@@ -105,13 +110,13 @@ More and more of the actual work is offloaded to AI and agents. It is tempting t
 
 I think the opposite is true.
 
-My day no longer looks like one editor and one task. It looks like several sessions at once: multiple agents in multiple repositories, each on its own git worktree, each needing a review, an answer or a nudge in the right direction at some point. That is the toll you pay for becoming the 10x developer you always strived to be.
+My day no longer looks like one editor and one task. It looks like several sessions at once: multiple agents in multiple repositories, each on its own git worktree, each needing a review, an answer or a nudge in the right direction at some point. That is the price of the multiplied output everyone is chasing.
 
 **That juggling consumes a lot of cognitive capacity.** Keeping track of which agent works on what, in which repository, on which branch, is real mental work. Every bit of friction in the tooling comes on top of it.
 
 > The less I have to think about my tools, the more capacity I have left for steering the agents.
 
-In my experience, a blazingly fast terminal setup without any mouse contact keeps me focused for longer sessions. I stay in the flow while switching between agents, worktrees and reviews. Over a day, that adds up to better performance and more outcome than I could generate otherwise.
+In my experience, a fast terminal setup without any mouse contact keeps me focused for longer sessions. I stay in the flow while switching between agents, worktrees and reviews. Over a day, I get more done than I could otherwise.
 
 **Efficiency, focus and flow still matter, maybe more than ever. The work has changed. The need to stay in the zone has not.**
 
