@@ -9,6 +9,9 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
     "astro": "^5.16.6"
   }
 }

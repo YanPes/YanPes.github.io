@@ -7,26 +7,39 @@
 html {
   color-scheme: dark;
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 1.5rem);
+  scroll-padding-top: calc(var(--nav-height) + var(--space-m));
   font-size: 100%;
 }
 
 body {
-  background: var(--color-bg-900);
-  background-image: radial-gradient(circle, rgba(122, 162, 247, 0.18) 1px, transparent 1px);
-  background-size: 24px 24px;
-  background-position: var(--dot-grid-offset-x, 0px) var(--dot-grid-offset-y, 0px);
-  transition: background-position 1.8s ease-out;
-  color: var(--color-text-200);
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.7;
+  font-size: var(--step-0);
+  line-height: var(--leading-body);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
   min-height: 100vh;
 }
 
-img {
+/*
+ * Dot grid that drifts against the pointer. It lives on its own fixed layer and
+ * moves with transform, so a pointer move composites instead of repainting the page.
+ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -3.5rem;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgba(122, 162, 247, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+  transform: translate3d(var(--dot-grid-offset-x, 0px), var(--dot-grid-offset-y, 0px), 0);
+  transition: transform 1.8s ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+
+img, svg {
   max-width: 100%;
   height: auto;
 }
@@ -43,7 +56,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent-dim);
+  color: var(--color-accent-hover);
 }
 
 :focus-visible {
@@ -53,10 +66,11 @@ a:hover {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-bg-900);
+  color: var(--color-on-accent);
 }
 
 h1, h2, h3 {
+  color: var(--color-text-strong);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -67,20 +81,29 @@ main {
   padding-top: var(--nav-height);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .skip-link {
   position: fixed;
-  top: 0.75rem;
-  left: 1.25rem;
+  top: var(--space-xs);
+  left: var(--space-m);
   z-index: 1100;
-  padding: 0.75rem 1rem;
+  padding: var(--space-xs) var(--space-s);
   background: var(--color-accent);
-  color: var(--color-bg-900);
+  color: var(--color-on-accent);
   transform: translateY(-200%);
 }
 
 .skip-link:focus {
   transform: translateY(0);
-  color: var(--color-bg-900);
+  color: var(--color-on-accent);
 }
 
 .scroll-progress {
@@ -104,33 +127,46 @@ main {
   border-bottom: 1px solid var(--color-border);
 }
 
+/* A trailing arrow that screen readers skip (the second `content` drops the alt text). */
+.arrow-after::after {
+  content: '→';
+  content: '→' / '';
+  margin-left: var(--space-2xs);
+}
+
+/* Tags are labels, not controls: plain mono text in the info colour. */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs) var(--space-xs);
+  list-style: none;
+  color: var(--color-info);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.6;
+}
+
+.tag-list > li + li::before {
+  content: '·';
+  content: '·' / '';
+  margin-right: var(--space-xs);
+  color: var(--color-text-muted);
+}
+
 @media (max-width: 640px) {
   :root {
     --nav-height: 4.5rem;
   }
-
 }
 
 @keyframes blink {
-  0%, 100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.55;
-  }
-
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -139,5 +175,4 @@ main {
     animation: none !important;
     transition: none !important;
   }
-
 }

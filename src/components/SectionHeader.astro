@@ -1,17 +1,18 @@
 ---
 interface Props {
   title: string;
+  id?: string;
   linkLabel?: string;
   linkHref?: string;
 }
 
-const { title, linkLabel, linkHref = '#' } = Astro.props;
+const { title, id, linkLabel, linkHref = '#' } = Astro.props;
 ---
 
 <div class="section-header">
-  <h2 class="section-title">{title}</h2>
+  <h2 class="section-title" id={id}>{title}</h2>
   {linkLabel && (
-    <a href={linkHref} class="section-link">
+    <a href={linkHref} class="section-link arrow-after">
       {linkLabel}
     </a>
   )}

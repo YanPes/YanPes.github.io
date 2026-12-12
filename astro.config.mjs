@@ -8,14 +8,20 @@ export default defineConfig({
     shikiConfig: {
       theme: 'tokyo-night',
       transformers: [{
-        name: 'readable-tokyo-night-comments',
+        name: 'readable-tokyo-night',
         tokens(lines) {
-          // Lift the theme's subdued comment colors for long-form reading.
-          const subdued = ['#51597d', '#5a638c', '#646e9c'];
+          // Lift colors that fall below WCAG AA (4.5:1) on the code block surface.
+          const lift = {
+            '#51597d': '#9aa5ce', // comments
+            '#5a638c': '#9aa5ce',
+            '#646e9c': '#9aa5ce',
+            '#9d7cd8': '#bb9af7', // keywords: 4.0:1 -> 6.4:1
+          };
           for (const line of lines) {
             for (const token of line) {
-              if (token.color && subdued.includes(token.color.toLowerCase())) {
-                token.color = '#9aa5ce';
+              const color = token.color?.toLowerCase();
+              if (color && lift[color]) {
+                token.color = lift[color];
               }
             }
           }

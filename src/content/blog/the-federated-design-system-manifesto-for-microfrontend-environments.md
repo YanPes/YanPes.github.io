@@ -1,6 +1,6 @@
 ---
 title: "The Federated Design System Manifesto for Microfrontend Environments"
-description: "Design Consistency for Microfrontend Architectures"
+description: "Microfrontends promise autonomy, but they can quietly destroy visual consistency. Why the host should not own the theme, and how a federated design system keeps one visual language across independent teams."
 date: 2026-02-25
 readTime: 6 min
 tags:

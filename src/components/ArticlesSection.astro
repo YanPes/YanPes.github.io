@@ -11,8 +11,8 @@ interface Props {
 const { featured, items } = Astro.props;
 ---
 
-<section id="articles" class="section-shell">
-  <SectionHeader title="Recent Articles" linkLabel="All articles →" linkHref="/articles" />
+<section id="articles" class="section-shell" aria-labelledby="articles-title">
+  <SectionHeader id="articles-title" title="Recent Articles" linkLabel="All articles" linkHref="/articles" />
 
   {
     featured ? (
@@ -21,7 +21,7 @@ const { featured, items } = Astro.props;
         {items.map((article) => <ArticleCard article={article} />)}
       </div>
     ) : (
-      <p class="articles-empty">No articles yet. Add markdown files to `src/content/blog` to generate routes.</p>
+      <p class="articles-empty">No articles yet.</p>
     )
   }
 </section>

@@ -3,24 +3,13 @@ export interface NavLink {
   href: string;
 }
 
-export interface StatItem {
-  value: string;
-  label: string;
-}
-
 export interface ArticleItem {
   title: string;
   excerpt: string;
-  date: string;
+  date: Date;
   readTime: string;
-  tag: string;
+  tags: string[];
   href: string;
-  featuredNumber?: string;
-}
-
-export interface StackItem {
-  label: string;
-  highlight?: boolean;
 }
 
 export type ContactPlatform = 'github' | 'linkedin' | 'x' | 'discord';
@@ -29,8 +18,12 @@ export interface ContactLink {
   label: string;
   href: string;
   platform: ContactPlatform;
-  iconSrc: string;
 }
+
+export const siteAuthor = 'Yannik Peschke';
+export const siteTitle = 'Yannik Peschke — Frontend Platform Architect';
+export const siteDescription =
+  'Frontend Platform Architect focused on platform strategy, federated architectures, Module Federation, Rspack, AI adoption, and engineering platforms at scale.';
 
 export const navLinks: NavLink[] = [
   { label: 'Home', href: '/' },
@@ -38,46 +31,19 @@ export const navLinks: NavLink[] = [
 ];
 
 export const contactLinks: ContactLink[] = [
-  {
-    label: 'GitHub',
-    href: 'https://github.com/YanPes',
-    platform: 'github',
-    iconSrc: 'https://api.iconify.design/simple-icons:github.svg?color=%239ece6a',
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/yannik-peschke-a48012108/',
-    platform: 'linkedin',
-    iconSrc: 'https://api.iconify.design/simple-icons:linkedin.svg?color=%239ece6a',
-  },
-  {
-    label: 'X / Twitter',
-    href: 'https://x.com/_yanpes',
-    platform: 'x',
-    iconSrc: 'https://api.iconify.design/simple-icons:x.svg?color=%239ece6a',
-  },
-  {
-    label: 'Discord',
-    href: 'https://discordapp.com/users/rettichmann',
-    platform: 'discord',
-    iconSrc: 'https://api.iconify.design/simple-icons:discord.svg?color=%239ece6a',
-  },
+  { label: 'GitHub', href: 'https://github.com/YanPes', platform: 'github' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/yannik-peschke-a48012108/', platform: 'linkedin' },
+  { label: 'X / Twitter', href: 'https://x.com/_yanpes', platform: 'x' },
+  { label: 'Discord', href: 'https://discordapp.com/users/rettichmann', platform: 'discord' },
 ];
 
 export const heroContent = {
-  statuses: ['Available for consulting', 'Open to new challenges'],
-  title: "Hi, I am ",
-  accentName: 'Yannik.',
+  status: 'Available for consulting',
+  greeting: 'Hi, I am',
+  name: 'Yannik.',
   role: 'I build engineering platforms that enable autonomous teams to move fast without architectural chaos.',
-  roleExtended: 'Platform Engineering · AI Enablement · Engineering Governance · Developer Experience',
+  focus: 'Platform Engineering · AI Enablement · Engineering Governance · Developer Experience',
   ctaLabel: 'Read my articles',
   ctaHref: '/articles',
   contactLinks,
 };
-
-export const stats: StatItem[] = [
-  { value: '8+', label: 'Years in prod' },
-  { value: '12', label: 'Articles published' },
-  { value: '∞', label: 'Bundler configs' },
-  { value: '↑', label: 'Always learning' },
-];

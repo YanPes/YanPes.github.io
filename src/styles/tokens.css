@@ -1,33 +1,78 @@
+/*
+ * Design system rules
+ *
+ * 1. Two faces, two jobs.
+ *    Sans (--font-sans) is for anything you read: page titles, card titles, prose.
+ *    Mono (--font-mono) is for structure: nav, metadata, labels, tags, code, the terminal,
+ *    and the markdown-style `#` headings inside articles (the site's signature).
+ *
+ * 2. Green means "you can click this" (and the brand mark).
+ *    --color-accent: links, buttons, focus ring, the name, `#` / list markers.
+ *    Never on static labels, tags or inline code. Those use --color-info or muted text.
+ *    The terminal mock keeps its own syntax palette (it is a picture of a terminal).
+ *
+ * 3. Three text levels: strong (headings), body (reading), muted (meta, supporting copy).
+ *
+ * 4. Sizes come from the --step-* type scale, gaps from the --space-* scale.
+ *
+ * 5. One surface: --color-surface + 1px --color-border + --radius-sm.
+ *    Nest at most one surface inside another.
+ *
+ * 6. Motion: --duration-fast for hovers, everything off under prefers-reduced-motion.
+ */
 :root {
-  --color-accent: #9ece6a;
-  --color-accent-dim: #b5d98e;
-  --color-accent-rgb: 158, 206, 106;
-  --color-accent-cyan: #7dcfff;
-  --color-green: #9ece6a;
-  --color-purple: #bb9af7;
-  --color-orange: #ff9e64;
-  --color-bg-900: #24283b;
-  --color-bg-800: #292e42;
-  --color-bg-700: #30364d;
-  --color-text-100: #ffffff;
-  --color-text-200: #ffffff;
-  --color-text-500: #a9b1d6;
-  --color-text-600: #9aa5ce;
-  --color-text-300: #ffffff;
+  /* Colour: Tokyo Night */
+  --color-bg: #24283b;
+  --color-surface: #292e42;
+  --color-surface-raised: #30364d;
   --color-border: rgba(122, 162, 247, 0.18);
-  --color-border-accent: rgba(158, 206, 106, 0.4);
+  --color-border-strong: rgba(158, 206, 106, 0.4);
 
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-sans: 'Source Sans 3', sans-serif;
+  --color-text-strong: #ffffff;
+  --color-text: #c0caf5;
+  --color-text-muted: #a9b1d6;
 
+  --color-accent: #9ece6a;
+  --color-accent-hover: #b5d98e;
+  --color-accent-rgb: 158, 206, 106;
+  --color-on-accent: #24283b;
+  --color-info: #7dcfff;
+
+  /* Type */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-sans: 'Source Sans 3', system-ui, sans-serif;
+
+  --step--2: 0.75rem;
+  --step--1: 0.8125rem;
+  --step-0: 1.125rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.375rem, 1.1rem + 0.6vw, 1.625rem);
+  --step-3: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  --step-4: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.7;
+
+  /* Space */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-card: clamp(1.25rem, 3vw, 2rem);
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --section-space: clamp(3rem, 6vw, 4.5rem);
-  --content-max-width: 1280px;
-  --nav-height: 5rem;
-  --font-ui-size: 0.8125rem;
-  --radius-sm: 2px;
 
+  /* Layout */
+  --content-max-width: 1280px;
+  --measure: 68ch;
+  --nav-height: 5rem;
+  --radius-sm: 2px;
+  --tap: 44px;
+
+  /* Motion */
   --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --ease-default: ease;
 }

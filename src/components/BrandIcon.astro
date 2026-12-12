@@ -1,0 +1,23 @@
+---
+// Official brand marks from Simple Icons (CC0), stored locally so no third-party
+// request is made at runtime. LinkedIn left Simple Icons in v14; its mark is from v13.
+import type { ContactPlatform } from '../data/siteContent';
+import discord from '../icons/discord.svg?raw';
+import github from '../icons/github.svg?raw';
+import linkedin from '../icons/linkedin.svg?raw';
+import x from '../icons/x.svg?raw';
+
+interface Props {
+  platform: ContactPlatform;
+}
+
+const icons: Record<ContactPlatform, string> = { discord, github, linkedin, x };
+
+// Decorative: the surrounding link carries the name. Drop the <title> and
+// role="img" so screen readers do not announce the mark twice.
+const svg = icons[Astro.props.platform]
+  .replace(/<title>.*?<\/title>/, '')
+  .replace('role="img"', 'aria-hidden="true" focusable="false" fill="currentColor"');
+---
+
+<Fragment set:html={svg} />
