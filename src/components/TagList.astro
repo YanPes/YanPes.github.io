@@ -1,0 +1,18 @@
+---
+// Tags are labels, not controls: soft cyan chips without a border, laid out
+// with flex-wrap so they flow evenly at every width.
+interface Props {
+  tags: string[];
+  class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={['tag-list', className]} aria-label="Topics">
+      {tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+  )
+}

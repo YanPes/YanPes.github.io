@@ -2,8 +2,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import { navLinks } from '../../data/siteContent';
+import TagList from '../../components/TagList.astro';
+import { navLinks, siteAuthor } from '../../data/siteContent';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../lib/posts';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft || import.meta.env.DEV);
@@ -23,35 +25,28 @@ const { Content, headings } = await post.render();
 const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3);
 ---
 
-<BaseLayout title={`${post.data.title} — Yannik Peschke`} description={post.data.description}>
-  <SiteNav logo="Yannik Peschke" links={navLinks} />
+<BaseLayout
+  title={`${post.data.title} — ${siteAuthor}`}
+  description={post.data.description}
+  image={post.data.image}
+  type="article"
+  publishedTime={post.data.date}
+  tags={post.data.tags}
+>
+  <SiteNav logo={siteAuthor} links={navLinks} />
 
   <main id="main-content" tabindex="-1">
     <article class="section-shell article-page">
-      <a href="/articles" class="back-link">← Back to articles</a>
+      <a href="/articles" class="back-link"><span aria-hidden="true">←</span> Back to articles</a>
 
       <header class="article-header">
-        <div>
-          <p class="article-date">
-            {post.data.date.toLocaleDateString('en-US', {
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            })}
-            <span class="article-reading-time">· {post.data.readTime}</span>
-          </p>
-          <h1>{post.data.title}</h1>
-          <p class="article-description">{post.data.description}</p>
-          {
-            post.data.tags.length > 0 && (
-              <ul class="article-tags" aria-label="Article tags">
-                {post.data.tags.map((tag) => (
-                  <li class="article-tag">{tag}</li>
-                ))}
-              </ul>
-            )
-          }
-        </div>
+        <p class="article-meta-line">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <span>{post.data.readTime}</span>
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="article-description">{post.data.description}</p>
+        <TagList tags={post.data.tags} class="article-tags" />
       </header>
 
       <div class="article-layout">
@@ -116,48 +111,58 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
   .back-link {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    margin-bottom: 1.5rem;
+    gap: var(--space-2xs);
+    min-height: var(--tap);
+    margin-bottom: var(--space-m);
     font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
+    font-size: var(--step--1);
     text-decoration: none;
   }
 
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
   .article-header {
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-l);
     border-bottom: 1px solid var(--color-border);
   }
 
-  .article-date {
+  /* Same measure as the body text, so the description never runs the full page width. */
+  .article-header > * {
+    max-width: var(--measure);
+  }
+
+  .article-meta-line {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+    gap: var(--space-2xs) var(--space-s);
+    margin-bottom: var(--space-s);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
   }
 
   .article-header h1 {
     margin-bottom: 1.25rem;
-    font-family: var(--font-sans);
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: var(--step-4);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: var(--leading-tight);
     letter-spacing: -0.025em;
   }
 
   .article-description {
-    color: var(--color-text-500);
-    font-size: 1.25rem;
+    color: var(--color-text);
+    font-size: var(--step-1);
     line-height: 1.6;
     text-wrap: pretty;
   }
 
-  .article-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 1.5rem;
-    list-style: none;
+  /* :global because TagList renders the element, outside this page's style scope. */
+  .article-header > :global(.article-tags) {
+    max-width: none;
+    margin-top: var(--space-m);
   }
 
   .article-layout {
@@ -175,7 +180,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     top: calc(var(--nav-height) + 1.5rem);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-800);
+    background: var(--color-surface);
     font-size: 0.9375rem;
   }
 
@@ -188,7 +193,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     padding: 0.75rem 1rem;
     color: var(--color-accent);
     font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
+    font-size: var(--step--1);
     cursor: pointer;
     list-style: none;
   }
@@ -221,7 +226,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
   .article-outline-item a {
     display: block;
     padding: 0.375rem 0;
-    color: var(--color-text-500);
+    color: var(--color-text-muted);
     text-decoration: none;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -234,7 +239,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
 
   .article-outline-item.is-subitem a {
     padding-left: 0.75rem;
-    color: var(--color-text-600);
+    color: var(--color-text-muted);
     font-size: 0.875rem;
   }
 
@@ -246,7 +251,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     grid-area: content;
     min-width: 0;
     max-width: 68ch;
-    color: var(--color-text-200);
+    color: var(--color-text);
     font-size: var(--prose-size);
     line-height: 1.7;
   }
@@ -292,7 +297,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     top: 0.84375em;
     left: 0;
     transform: translateY(-50%);
-    color: var(--color-text-600);
+    color: var(--color-text-muted);
     font-size: 0.8em;
     line-height: 1;
   }
@@ -356,8 +361,8 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     padding: 0.1em 0.3em;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-800);
-    color: var(--color-accent);
+    background: var(--color-surface);
+    color: var(--color-info);
     font-family: var(--font-mono);
     font-size: 0.85em;
     overflow-wrap: anywhere;
@@ -370,10 +375,16 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-800) !important;
+    background: var(--color-surface) !important;
     font-size: 0.875rem;
     line-height: 1.75;
     tab-size: 2;
+  }
+
+  /* Scrollable code blocks are focusable (see the script above): show it inside the box. */
+  .article-content :global(pre:focus-visible), .article-content :global(table:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
   }
 
   .article-content :global(pre code) {
@@ -402,7 +413,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
   }
 
   .article-content :global(th) {
-    background: var(--color-bg-800);
+    background: var(--color-surface);
     font-weight: 600;
   }
 
@@ -425,7 +436,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-800);
+    background: var(--color-surface);
   }
 
   .article-disclaimer-label {
@@ -433,9 +444,9 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
     align-items: center;
     gap: 0.75rem;
     margin-bottom: 0.75rem !important;
-    color: var(--color-text-500);
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
+    font-size: var(--step--1);
   }
 
   .article-content .article-disclaimer-label img {
@@ -449,7 +460,7 @@ const articleOutline = headings.filter(({ depth }) => depth === 2 || depth === 3
 
   .article-disclaimer p:last-child {
     margin-bottom: 0;
-    color: var(--color-text-500);
+    color: var(--color-text-muted);
     font-size: 1rem;
     line-height: 1.65;
   }

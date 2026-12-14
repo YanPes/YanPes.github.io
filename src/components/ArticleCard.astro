@@ -1,5 +1,6 @@
 ---
 import type { ArticleItem } from '../data/siteContent';
+import { formatDate } from '../lib/posts';
 
 interface Props {
   article: ArticleItem;
@@ -7,24 +8,24 @@ interface Props {
 }
 
 const { article, featured = false } = Astro.props;
-const isExternal = article.href.startsWith('http');
+const [tag] = article.tags;
 ---
 
-<a
-  class:list={['article-card', { featured }]}
-  href={article.href}
-  target={isExternal ? '_blank' : undefined}
-  rel={isExternal ? 'noopener noreferrer' : undefined}
->
-  <div class="article-card-body">
-    {featured && <p class="article-kicker"><span aria-hidden="true">{article.featuredNumber} /</span> Latest article</p>}
-    <div class="article-meta">
-      <span class="article-date">{article.date} · {article.readTime}</span>
-      <span class="article-tag">{article.tag}</span>
-    </div>
-
-    <h3 class="article-title">{article.title}</h3>
-    <p class="article-excerpt">{article.excerpt}</p>
-    <span class="article-read">Read article</span>
+<article class:list={['article-card', { featured }]}>
+  <div class="article-card-head">
+    {featured && <p class="article-kicker">Latest article</p>}
+    <p class="article-meta">
+      <time datetime={article.date.toISOString()}>{formatDate(article.date)}</time>
+      <span>{article.readTime}</span>
+      {tag && <span class="tag"><span class="visually-hidden">Topic: </span>{tag}</span>}
+    </p>
+    <h3 class="article-title">
+      <a class="article-card-link" href={article.href}>{article.title}</a>
+    </h3>
   </div>
-</a>
+
+  <div class="article-card-body">
+    <p class="article-excerpt">{article.excerpt}</p>
+    <span class="article-read arrow-after" aria-hidden="true">Read article</span>
+  </div>
+</article>

@@ -1,38 +1,37 @@
 ---
-import { getCollection } from 'astro:content';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteNav from '../../components/SiteNav.astro';
-import { navLinks } from '../../data/siteContent';
+import TagList from '../../components/TagList.astro';
+import { navLinks, siteAuthor } from '../../data/siteContent';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts, postHref } from '../../lib/posts';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const posts = await getPublishedPosts();
 ---
 
-<BaseLayout title="Articles — Yannik Peschke" description="Technical articles and notes by Yannik Peschke.">
-  <SiteNav logo="Yannik Peschke" links={navLinks} />
+<BaseLayout title={`Articles — ${siteAuthor}`} description="Notes on architecture, engineering platforms, and the teams behind them.">
+  <SiteNav logo={siteAuthor} links={navLinks} />
   <main id="main-content" tabindex="-1">
-    <section class="section-shell articles-page">
+    <section class="section-shell articles-page" aria-labelledby="articles-page-title">
       <header class="articles-header">
-        <h1>Articles</h1>
+        <h1 id="articles-page-title">Articles</h1>
         <p class="articles-subtitle">Notes on architecture, engineering platforms, and the teams behind them.</p>
       </header>
-      <div class="articles-list">
+      <ol class="articles-list" reversed>
         {posts.map((post) => (
-          <article class="article-row">
-            <a href={`/articles/${post.slug}`} class="article-link">
-              <div class="article-row-meta">
-                <time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
-                <span>{post.data.readTime}</span>
-              </div>
-              <h2>{post.data.title}</h2>
-              <p class="article-row-description">{post.data.description}</p>
-              <span class="article-row-read">Read article <span aria-hidden="true">→</span></span>
-            </a>
-          </article>
+          <li class="article-row">
+            <p class="article-row-meta">
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+              <span>{post.data.readTime}</span>
+            </p>
+            <h2 class="article-row-title">
+              <a href={postHref(post)} class="article-row-link">{post.data.title}</a>
+            </h2>
+            <p class="article-row-description">{post.data.description}</p>
+            <TagList tags={post.data.tags} class="article-row-tags" />
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   </main>
   <SiteFooter />
@@ -44,97 +43,96 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     margin-bottom: 2.5rem;
   }
 
-  .articles-eyebrow {
-    margin-bottom: 1rem;
-    color: var(--color-text-500);
-    font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .articles-eyebrow span {
-    color: var(--color-accent);
-    margin-right: 0.5rem;
-  }
-
   .articles-header h1 {
-    margin-bottom: 1rem;
-    font-size: clamp(2.25rem, 4vw, 3rem);
+    margin-bottom: var(--space-s);
+    font-size: var(--step-4);
     font-weight: 600;
-    line-height: 1.15;
+    line-height: var(--leading-tight);
     letter-spacing: -0.025em;
   }
 
   .articles-subtitle {
-    color: var(--color-text-500);
-    font-size: 1.25rem;
+    color: var(--color-text);
+    font-size: var(--step-1);
     line-height: 1.6;
   }
 
   .articles-list {
+    list-style: none;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-900);
+    background: var(--color-bg);
+  }
+
+  /* The title link stretches over the row, so the link's name is just the title. */
+  .article-row {
+    position: relative;
+    padding: var(--space-card);
+    transition: background var(--duration-fast);
   }
 
   .article-row + .article-row {
     border-top: 1px solid var(--color-border);
   }
 
-  .article-link {
-    display: block;
-    padding: clamp(1.5rem, 3vw, 2rem);
-    text-decoration: none;
-    transition: background var(--duration-fast);
-  }
-
-  .article-link:hover, .article-link:focus-visible {
-    background: var(--color-bg-800);
-  }
-
-  .article-link:focus-visible {
-    outline-offset: -3px;
+  .article-row:hover, .article-row:focus-within {
+    background: var(--color-surface);
   }
 
   .article-row-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--color-text-600);
+    gap: var(--space-2xs) var(--space-m);
+    margin-bottom: var(--space-xs);
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
+    font-size: var(--step--1);
   }
 
-  .article-link h2 {
+  .article-row-title {
     max-width: 48ch;
-    margin-bottom: 0.75rem;
-    color: var(--color-text-100);
-    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    margin-bottom: var(--space-xs);
+    font-size: var(--step-2);
     font-weight: 600;
-    line-height: 1.3;
+    line-height: var(--leading-snug);
     letter-spacing: -0.015em;
     text-wrap: pretty;
   }
 
-  .article-link:hover h2, .article-link:focus-visible h2 {
+  .article-row-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .article-row-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .article-row-link:focus-visible {
+    outline: none;
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .article-row-link:focus-visible::after {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+
+  .article-row:hover .article-row-title {
     color: var(--color-accent);
   }
 
   .article-row-description {
     max-width: 70ch;
-    color: var(--color-text-500);
-    font-size: 1.125rem;
+    color: var(--color-text);
     line-height: 1.65;
   }
 
-  .article-row-read {
-    display: inline-flex;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    color: var(--color-accent);
-    font-family: var(--font-mono);
-    font-size: var(--font-ui-size);
+  /* :global because TagList renders the element, outside this page's style scope. */
+  .article-row :global(.article-row-tags) {
+    margin-top: var(--space-s);
   }
 </style>

@@ -1,17 +1,22 @@
 ---
-import { contactLinks } from '../data/siteContent';
+import { contactLinks, siteAuthor } from '../data/siteContent';
+
+const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <p class="footer-copy">© 2026 Yannik Peschke</p>
+  <p class="footer-copy">© {year} {siteAuthor}</p>
 
-  <div class="footer-links">
+  <ul class="footer-links" aria-label="Elsewhere">
     {
       contactLinks.map((link) => (
-        <a href={link.href} target="_blank" rel="noopener noreferrer">
-          {link.label}
-        </a>
+        <li>
+          <a href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label}
+          </a>
+        </li>
       ))
     }
-  </div>
+    <li><a href="/rss">RSS</a></li>
+  </ul>
 </footer>

@@ -2,29 +2,26 @@
 import SectionHeader from './SectionHeader.astro';
 ---
 
-<section id="about" class="section-shell">
-  <SectionHeader title="whoami"  />
+<section id="about" class="section-shell" aria-labelledby="about-title">
+  <SectionHeader id="about-title" title="whoami" />
 
-  <article class="terminal" aria-label="About me in terminal style">
+  <div class="terminal">
     <div class="terminal-bar">
       <span class="terminal-title">yannik@omarchy ~ zsh</span>
     </div>
 
     <p><span class="t-prompt">yannik@omarchy</span> <span class="t-prompt">~</span> <span class="t-cmd">cat about.md</span></p>
-    <br />
-    <p class="t-green">##  Platform Architect</p>
-    <br />
-    <p class="t-out"><span class="t-blue">What I do:</span> Build engineering platforms · Enable engineering scalability</p>
-    <p class="t-out"><span class="t-blue">Focus:</span> Platform Engineering · AI Enablement · DX</p>
+    <p class="terminal-gap t-green">##  Platform Architect</p>
+    <p class="terminal-gap t-out"><span class="t-blue">What I do:</span> Design platforms · Enable autonomous teams at scale</p>
+    <p class="t-out"><span class="t-blue">Focus:</span> Platform Architecture · Architecture Governance · Platform Engineering · Developer Experience</p>
+    <p class="t-out"><span class="t-blue">AI:</span> Local AI strategies for digital &amp; AI sovereignty · Harness engineering · Meta harnesses · Knowledge &amp; context graphs · Custom harnesses for company requirements · AI learning paths · Teaching agentic engineering</p>
     <p class="t-out"><span class="t-blue">Belief:</span> Great platforms scale people before they scale software</p>
     <p class="t-out"><span class="t-blue">Traits:</span> Curious · Pragmatic · Thoughtful · Empathetic · Collaborative · Reliable</p>
     <p class="t-out"><span class="t-blue">OS:</span> Omarchy (Arch Linux)</p>
-    <p class="t-out"><span class="t-blue">Editor:</span> Neovim</p>
-    <p class="t-out"><span class="t-blue">Workspace:</span> Focused setup · ZSA Moonlander · Pen & Paper · Less clutter - better thinking</p>
+    <p class="t-out"><span class="t-blue">Tools:</span> herdr · Neovim · lazygit · lazydocker · Ghostty</p>
+    <p class="t-out"><span class="t-blue">Workspace:</span> Focused setup · Custom split keyboard · Pen & Paper · Less clutter - better thinking</p>
     <p class="t-out"><span class="t-blue">Outside work:</span> Trail running · Skiing · Reading · Cooking for friends and family · Couch potato with my Steam Deck</p>
-    <br />
-    <p><span class="t-prompt"> # Curiosity and wonder are your greatest tools for success. </span></p>
-    <br />
-    <p><span class="t-prompt">yannik@omarchy</span> <span class="t-prompt">~</span> <span class="t-cursor"></span></p>
-  </article>
+    <p class="terminal-gap"><span class="t-prompt"> # Curiosity and wonder are your greatest tools for success. </span></p>
+    <p class="terminal-gap"><span class="t-prompt">yannik@omarchy</span> <span class="t-prompt">~</span> <span class="t-cursor"></span></p>
+  </div>
 </section>

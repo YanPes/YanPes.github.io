@@ -1,0 +1,202 @@
+---
+// The human-readable side of the feed. Feed readers use /rss.xml (linked in the head);
+// this page is where the footer's "RSS" link lands in a browser.
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { navLinks, siteAuthor } from '../data/siteContent';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getPublishedPosts, postHref } from '../lib/posts';
+
+const posts = await getPublishedPosts();
+const feedURL = new URL('/rss.xml', Astro.site).href;
+---
+
+<BaseLayout title={`RSS feed — ${siteAuthor}`} description="Follow new articles by Yannik Peschke in any feed reader.">
+  <SiteNav logo={siteAuthor} links={navLinks} />
+  <main id="main-content" tabindex="-1">
+    <section class="section-shell rss-page" aria-labelledby="rss-title">
+      <header class="rss-header">
+        <h1 id="rss-title">RSS feed</h1>
+        <p class="rss-subtitle">
+          Follow new articles in any feed reader. Paste this address into Feedly, NetNewsWire, Inoreader or the reader you use.
+        </p>
+      </header>
+
+      <div class="rss-feed">
+        <p class="rss-label" id="feed-url-label">Feed URL</p>
+        <div class="rss-feed-row">
+          <code class="rss-url">{feedURL}</code>
+          <button type="button" class="rss-copy" data-copy={feedURL}>Copy URL</button>
+        </div>
+        <p class="rss-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <h2 class="section-title rss-list-title">In the feed</h2>
+      <ol class="rss-list">
+        {posts.map((post) => (
+          <li class="rss-item">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <a href={postHref(post)}>{post.data.title}</a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </main>
+  <SiteFooter />
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('.rss-copy');
+    const status = document.querySelector<HTMLElement>('.rss-status');
+
+    button?.addEventListener('click', async () => {
+      if (!status) return;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        status.textContent = 'Copied. Paste it into your feed reader.';
+      } catch {
+        status.textContent = 'Copying is blocked here. Select the address and copy it by hand.';
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .rss-header {
+    max-width: 48rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .rss-header h1 {
+    margin-bottom: var(--space-s);
+    font-size: var(--step-4);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.025em;
+  }
+
+  .rss-subtitle {
+    color: var(--color-text);
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+
+  .rss-feed {
+    max-width: 48rem;
+    margin-bottom: var(--space-xl);
+    padding: var(--space-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  .rss-label {
+    margin-bottom: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .rss-feed-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .rss-url {
+    flex: 1 1 18rem;
+    min-width: 0;
+    color: var(--color-info);
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+
+  .rss-copy {
+    min-height: var(--tap);
+    padding: var(--space-2xs) var(--space-m);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background var(--duration-fast), color var(--duration-fast), transform var(--duration-fast);
+  }
+
+  .rss-copy:hover, .rss-copy:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    transform: translateY(-1px);
+  }
+
+  .rss-copy:active {
+    transform: translateY(1px);
+  }
+
+  .rss-status {
+    margin-top: var(--space-2xs);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  /* Stays in the DOM (a live region must exist before it speaks), but takes no room until used. */
+  .rss-status:empty {
+    margin-top: 0;
+  }
+
+  .rss-list-title {
+    margin-bottom: var(--space-s);
+  }
+
+  .rss-list {
+    max-width: 48rem;
+    list-style: none;
+  }
+
+  .rss-item {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--space-s);
+    align-items: baseline;
+    padding-block: var(--space-xs);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .rss-item time {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+
+  .rss-item a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--color-text-strong);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    text-decoration: none;
+  }
+
+  .rss-item a:hover, .rss-item a:focus-visible {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 640px) {
+    .rss-item {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .rss-copy {
+      width: 100%;
+    }
+  }
+</style>
